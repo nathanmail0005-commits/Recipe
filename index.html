@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Find recipes by ingredient, cuisine, or name with Recipe Finder." />
+    <title>Recipe Finder</title>
+
+    <!-- External styles and scripts -->
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header" role="banner">
+      <div class="header-inner container">
+        <h1 class="site-title">Recipe Finder</h1>
+
+        <!-- Search Bar -->
+        <div class="search-row">
+          <form id="searchForm" class="search-bar" role="search" aria-label="Search recipes">
+            <label for="searchInput" class="visually-hidden">Search recipes</label>
+
+            <div class="search-group">
+              <!-- Search icon -->
+              <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.471 6.471 0 0 0 1.57-4.23C16 6.01 13.99 4 11.5 4S7 6.01 7 8.5 9.01 13 11.5 13c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM11.5 11C10.12 11 9 9.88 9 8.5S10.12 6 11.5 6 14 7.12 14 8.5 12.88 11 11.5 11z"/></svg>
+
+              <input
+                id="searchInput"
+                name="q"
+                type="search"
+                class="search-input"
+                placeholder="Search recipes, ingredients or cuisine"
+                aria-label="Search recipes"
+              />
+
+              <button type="submit" class="search-button" aria-label="Search">
+                Search
+              </button>
+            </div>
+          </form>
+
+          <div class="action-group">
+            <button id="randomBtn" type="button" class="random-button" aria-label="Random Recipe">
+              <svg class="dice-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm2.5 5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm7 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm0-7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM9 15a1.5 1.5 0 1 0 0 3A1.5 1.5 0 0 0 9 15z"/></svg>
+              <span class="btn-label">Random</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main / Recipe Grid and Detail Panel -->
+    <div class="app-grid container">
+      <!-- Detail Panel -->
+      <aside id="detailPanel" class="detail-panel" aria-hidden="true">
+        <div class="panel-inner">
+          <button class="panel-close" aria-label="Close details">✕</button>
+
+          <div class="panel-hero">
+            <img id="detailImage" src="" alt="" />
+            <div id="detailCategory" class="category-badge"></div>
+          </div>
+
+          <div class="panel-content">
+            <h2 id="detailTitle">Recipe Title</h2>
+            <div id="detailMeta" class="detail-meta"></div>
+
+            <section class="panel-section">
+              <h3>Ingredients</h3>
+              <ul id="detailIngredients" class="ingredients-list"></ul>
+            </section>
+
+            <section class="panel-section">
+              <h3>Instructions</h3>
+              <div id="detailSteps" class="steps-list"></div>
+            </section>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content-area" role="main">
+        <!-- Favorites Section -->
+        <section id="favoritesSection" class="favorites-section">
+          <h2 class="section-title">Favorites</h2>
+          <div id="favoritesContainer" class="favorites-grid">
+            <!-- Favorite recipes will appear here -->
+          </div>
+        </section>
+
+        <!-- Results / Recipe Grid -->
+        <section id="resultsSection" class="results-section">
+          <h2 class="section-title">Results</h2>
+          <div id="recipeContainer" class="recipes-main" aria-live="polite">
+            <!-- Recipe cards will be dynamically inserted here -->
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Overlay for panel on mobile/overlay mode -->
+    <div id="panelOverlay" class="panel-overlay" aria-hidden="true"></div>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <p class="small">© 2025 Recipe Finder</p>
+      </div>
+    </footer>
+  </body>
+</html>
